@@ -1,5 +1,5 @@
 function share() {
-  const text = `I just voted on Kwara Talent Harvest 6.0! 🇳🇬🔥
+  const text = `I just voted on Kwara Talent Harvest 7.0! 🇳🇬🔥
 Vote your favorite now 👉 https://www.kwaratalentsharvest.com.ng`;
 
   if (navigator.share) {

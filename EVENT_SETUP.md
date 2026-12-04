@@ -163,3 +163,26 @@ For issues or questions:
 - Check `public/scripts/event.js` console logs
 - Review Firebase database for ticket records
 - Contact Paystack support for payment issues
+
+
+<!-- GRAND FINALE EVENT -->
+<section class="section glass">
+  <div style="text-align: center;">
+    <h2>🎭 Grand Finale Event</h2>
+    <p style="font-size: 1.1rem; margin: 1rem 0; color: #22c55e;">
+      Be Part of History! Witness the 20 Best Talents Live
+    </p>
+    <p style="margin: 1rem 0; opacity: 0.9; line-height: 1.6;">
+      Join us for the Grand Finale where 20 selected contestants will showcase their incredible talents on stage. 
+      Get your tickets now to support your favorite performers and be part of an unforgettable experience!
+    </p>
+    <div style="margin: 2rem 0;">
+      <a href="#" class="btn primary large" style="display: inline-block; padding: 1rem 2rem; font-size: 1.1rem;">
+        🎟️ Tickets Sales Not Started
+      </a>
+    </div>
+    <p style="margin-top: 1rem; opacity: 0.8; font-size: 0.95rem;">
+      Will be announced after registration and during voting period 
+    </p>
+  </div>
+</section>
