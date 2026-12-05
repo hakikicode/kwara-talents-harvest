@@ -68,7 +68,7 @@ const questions = [
     q: "TikTok Task",
     id: "tiktok",
     type: "social",
-    follow: "https://www.tiktok.com/@kwaratalentsharvest",
+    follow: "https://www.tiktok.com/@paranticomedy",
     required: true
   },
   {
