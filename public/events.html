@@ -24,6 +24,26 @@
     .event-badge { display:inline-block; padding:4px 9px; border-radius:999px; background:var(--green); font-size:.72rem; font-weight:700; margin-bottom:10px; }
     .event-badge.future { background:#555; }
     .events-divider { width:180px; height:2px; margin:44px auto; background:linear-gradient(90deg,transparent,var(--gold),transparent); }
+    .news-flash { overflow:hidden; margin:26px 0; padding:12px 0; border-top:1px solid rgba(212,175,55,.3); border-bottom:1px solid rgba(212,175,55,.3); background:rgba(212,175,55,.06); }
+    .news-flash-track { display:flex; gap:40px; width:max-content; animation:news-scroll 28s linear infinite; }
+    .news-flash-item { display:flex; align-items:center; gap:10px; white-space:nowrap; color:var(--gold); font-weight:700; }
+    .news-flash-item img { width:36px; height:36px; object-fit:cover; border-radius:50%; }
+    @keyframes news-scroll { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+    .previous-scroll { overflow:hidden; border-radius:14px; }
+    .previous-track { display:flex; gap:16px; width:max-content; animation:previous-scroll 38s linear infinite; }
+    .previous-scroll:hover .previous-track, .news-flash:hover .news-flash-track { animation-play-state:paused; }
+    .previous-track img { width:210px; height:150px; object-fit:cover; border-radius:12px; cursor:pointer; transition:transform .2s ease; }
+    .previous-track img:hover { transform:scale(1.04); }
+    @keyframes previous-scroll { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+    .event-card.interactive { cursor:pointer; transition:transform .2s ease, border-color .2s ease; }
+    .event-card.interactive:hover { transform:translateY(-4px); border-color:var(--gold); }
+    .event-card .view-more { color:var(--gold); font-size:.82rem; font-weight:700; }
+    .media-modal { display:none; position:fixed; inset:0; z-index:1000; align-items:center; justify-content:center; padding:20px; background:rgba(0,0,0,.84); }
+    .media-modal.open { display:flex; }
+    .media-modal-content { position:relative; max-width:760px; width:100%; padding:20px; border-radius:16px; background:#111; border:1px solid rgba(212,175,55,.4); }
+    .media-modal-content img { width:100%; max-height:60vh; object-fit:contain; border-radius:10px; }
+    .media-modal-content h2 { color:var(--gold); margin-bottom:8px; }
+    .media-close { position:absolute; top:8px; right:12px; border:0; background:transparent; color:#fff; font-size:28px; cursor:pointer; }
   </style>
 </head>
 <body>
@@ -64,10 +84,19 @@
 
     <section id="updates">
       <h2>News & Updates</h2>
+      <div class="news-flash" aria-label="Latest news">
+        <div class="news-flash-track">
+          <span class="news-flash-item"><img src="assets/logo.png" alt=""> Registration is open until December 11, 2026</span>
+          <span class="news-flash-item"><img src="assets/Website design _20261202_000036_0000.webp" alt=""> Screening begins immediately</span>
+          <span class="news-flash-item"><img src="assets/Wide hero slider 3.webp" alt=""> ₦1,000,000 prize opportunity</span>
+          <span class="news-flash-item"><img src="assets/logo.png" alt=""> Registration is open until December 11, 2026</span>
+          <span class="news-flash-item"><img src="assets/Website design _20261202_000036_0000.webp" alt=""> Screening begins immediately</span>
+        </div>
+      </div>
       <div class="events-grid">
-        <article class="event-card"><img src="assets/Website design _20261202_000101_0000.webp" alt="Season 7 registration"><div class="event-card-content"><h3>Season 7.0 is open</h3><p>Submit your application, complete the social tasks, and join the community for announcements.</p></div></article>
-        <article class="event-card"><img src="assets/Website design _20261202_000036_0000.webp" alt="Talent screening"><div class="event-card-content"><h3>Screening starts immediately</h3><p>Applications are reviewed as they arrive. Approved contestants will be announced after registration closes.</p></div></article>
-        <article class="event-card"><img src="assets/Wide hero slider 3.webp" alt="Prize opportunity"><div class="event-card-content"><h3>₦1,000,000 prize opportunity</h3><p>Selected talents can also receive additional deals, exposure, and benefits.</p></div></article>
+        <article class="event-card interactive" data-title="Season 7.0 is open" data-image="assets/Website design _20261202_000101_0000.webp" data-text="Submit your application, complete the social tasks, and join the community for announcements."><img src="assets/Website design _20261202_000101_0000.webp" alt="Season 7 registration"><div class="event-card-content"><h3>Season 7.0 is open</h3><p>Submit your application, complete the social tasks, and join the community for announcements.</p><span class="view-more">View update →</span></div></article>
+        <article class="event-card interactive" data-title="Screening starts immediately" data-image="assets/Website design _20261202_000036_0000.webp" data-text="Applications are reviewed as they arrive. Approved contestants will be announced after registration closes."><img src="assets/Website design _20261202_000036_0000.webp" alt="Talent screening"><div class="event-card-content"><h3>Screening starts immediately</h3><p>Applications are reviewed as they arrive. Approved contestants will be announced after registration closes.</p><span class="view-more">View update →</span></div></article>
+        <article class="event-card interactive" data-title="₦1,000,000 prize opportunity" data-image="assets/Wide hero slider 3.webp" data-text="Selected talents can also receive additional deals, exposure, and benefits."><img src="assets/Wide hero slider 3.webp" alt="Prize opportunity"><div class="event-card-content"><h3>₦1,000,000 prize opportunity</h3><p>Selected talents can also receive additional deals, exposure, and benefits.</p><span class="view-more">View update →</span></div></article>
       </div>
     </section>
 
@@ -76,13 +105,33 @@
     <section id="previous-sessions">
       <h2>Previous Sessions</h2>
       <p>Explore highlights and memories from earlier Kwara Talent Harvest editions.</p>
-      <div class="events-grid">
-        <article class="event-card"><img src="events/kth 1.jpg" alt="Previous event highlight"><div class="event-card-content"><h3>Previous Event Highlights</h3><p>Celebrating talents and performances from earlier sessions.</p></div></article>
-        <article class="event-card"><img src="events/kth 7.jpg" alt="Previous contestant"><div class="event-card-content"><h3>Past Contestants</h3><p>Memories from contestants who brought their creativity to the stage.</p></div></article>
-        <article class="event-card"><img src="events/kth 13.jpg" alt="Previous finale memory"><div class="event-card-content"><h3>Event Memories</h3><p>More moments from the Kwara Talent Harvest journey.</p></div></article>
+      <div class="previous-scroll">
+        <div class="previous-track">
+          <img src="events/kth 1.jpg" alt="Previous event highlight" data-title="Previous Event Highlight">
+          <img src="events/kth 2.jpg" alt="Previous event memory" data-title="Previous Event Memory">
+          <img src="events/kth 7.jpg" alt="Previous contestant" data-title="Previous Contestants">
+          <img src="events/kth 13.jpg" alt="Previous finale memory" data-title="Previous Finale Memory">
+          <img src="events/kth 15.jpg" alt="Previous event" data-title="Previous Event">
+          <img src="events/kth 17.JPG" alt="Previous performance" data-title="Previous Performance">
+          <img src="events/kth 1.jpg" alt="Previous event highlight" data-title="Previous Event Highlight">
+          <img src="events/kth 2.jpg" alt="Previous event memory" data-title="Previous Event Memory">
+          <img src="events/kth 7.jpg" alt="Previous contestant" data-title="Previous Contestants">
+          <img src="events/kth 13.jpg" alt="Previous finale memory" data-title="Previous Finale Memory">
+          <img src="events/kth 15.jpg" alt="Previous event" data-title="Previous Event">
+          <img src="events/kth 17.JPG" alt="Previous performance" data-title="Previous Performance">
+        </div>
       </div>
     </section>
   </main>
+
+  <div class="media-modal" id="mediaModal" role="dialog" aria-modal="true" aria-labelledby="mediaModalTitle">
+    <div class="media-modal-content">
+      <button class="media-close" id="mediaClose" aria-label="Close">×</button>
+      <img id="mediaModalImage" src="" alt="">
+      <h2 id="mediaModalTitle"></h2>
+      <p id="mediaModalText"></p>
+    </div>
+  </div>
 
   <footer>
     <div class="footer-content">
@@ -93,5 +142,22 @@
       <p class="footer-credit">© 2026 Kwara Talent Harvest • Powered by Hakiki Studios</p>
     </div>
   </footer>
+  <script>
+    const mediaModal = document.getElementById("mediaModal");
+    const mediaImage = document.getElementById("mediaModalImage");
+    const mediaTitle = document.getElementById("mediaModalTitle");
+    const mediaText = document.getElementById("mediaModalText");
+    const closeMedia = () => mediaModal.classList.remove("open");
+    document.querySelectorAll(".interactive, .previous-track img").forEach(item => item.addEventListener("click", () => {
+      mediaImage.src = item.dataset.image || item.src;
+      mediaImage.alt = item.alt;
+      mediaTitle.textContent = item.dataset.title || item.querySelector("h3")?.textContent || "Kwara Talent Harvest";
+      mediaText.textContent = item.dataset.text || "Explore a memory from Kwara Talent Harvest.";
+      mediaModal.classList.add("open");
+    }));
+    document.getElementById("mediaClose").addEventListener("click", closeMedia);
+    mediaModal.addEventListener("click", event => { if (event.target === mediaModal) closeMedia(); });
+    document.addEventListener("keydown", event => { if (event.key === "Escape") closeMedia(); });
+  </script>
 </body>
 </html>
