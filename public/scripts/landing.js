@@ -2,6 +2,8 @@ import { db } from "../firebase/setup.js";
 import { ref, onValue } from "https://www.gstatic.com/firebasejs/12.8.0/firebase-database.js";
 
 const popupKey = "kth_flash_seen";
+const REGISTRATION_START_AT = new Date("2026-12-05T00:00:00+01:00");
+const REGISTRATION_END_AT = new Date("2026-12-19T23:59:59+01:00");
 const VOTING_END_AT = new Date("2026-04-08T23:59:59+01:00");
 const COUNTDOWN_TIMEZONE = "Africa/Lagos";
 
@@ -12,7 +14,7 @@ const popup = document.getElementById("flashPopup");
 const popupTitle = document.getElementById("popupTitle");
 const popupCountdown = document.getElementById("popupCountdown");
 const pageCountdown = document.getElementById("pageCountdown");
-const voteLinks = document.querySelectorAll('a[href="vote.html"], .vote-entry');
+const voteLinks = document.querySelectorAll('a[href="vote.html"], a.vote-entry[href="vote.html"]');
 const registerButtons = document.querySelectorAll('a[href="register.html"]');
 const timelineItems = document.querySelectorAll(".timeline li");
 
@@ -22,6 +24,11 @@ let countdownTimer;
 
 function isVotingClosed() {
   return Date.now() >= VOTING_END_AT.getTime();
+}
+
+function isRegistrationOpen() {
+  const now = Date.now();
+  return now >= REGISTRATION_START_AT.getTime() && now <= REGISTRATION_END_AT.getTime();
 }
 
 function formatTimeLeft(ms) {
@@ -81,11 +88,20 @@ function enableVoteLinks() {
 
 function updateRegistrationStatus() {
   registerButtons.forEach(btn => {
+    if (isRegistrationOpen()) {
+      btn.href = "register.html";
+      btn.classList.remove("disabled");
+      btn.removeAttribute("aria-disabled");
+      btn.onclick = null;
+      return;
+    }
+
     btn.href = "#";
     btn.classList.add("disabled");
+    btn.setAttribute("aria-disabled", "true");
     btn.onclick = event => {
       event.preventDefault();
-      alert("Registration is closed. Voting is now live.");
+      alert("Registration is currently closed.");
     };
     btn.innerText = "Registration Closed";
   });
@@ -93,7 +109,20 @@ function updateRegistrationStatus() {
 
 function updateVotingUI() {
   const closed = isVotingClosed();
+  const registrationOpen = isRegistrationOpen();
   const deadlineLabel = formatDeadline(VOTING_END_AT);
+
+  if (registrationOpen) {
+    const registrationDeadline = formatDeadline(REGISTRATION_END_AT);
+    const countdownText = `Registration closes in ${formatTimeLeft(REGISTRATION_END_AT.getTime() - Date.now())}. Deadline: ${registrationDeadline}.`;
+
+    if (popupTitle) popupTitle.innerText = "Registration Open ⏳";
+    if (popupCountdown) popupCountdown.innerText = countdownText;
+    if (pageCountdown) pageCountdown.innerText = countdownText;
+    disableVoteLinks("Voting will be available after registration and screening.");
+    setTimelineStage("registration");
+    return;
+  }
 
   if (closed) {
     if (popupTitle) popupTitle.innerText = "Voting Closed";
@@ -247,5 +276,6 @@ loadContestants();
 auto();
 
 countdownTimer = setInterval(() => {
+  updateRegistrationStatus();
   updateVotingUI();
 }, 1000);

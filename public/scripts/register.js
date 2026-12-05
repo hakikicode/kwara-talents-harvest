@@ -1,6 +1,17 @@
 import { db } from "../firebase/setup.js";
 import { ref, push } from "https://www.gstatic.com/firebasejs/12.8.0/firebase-database.js";
 
+const REGISTRATION_START_AT = new Date("2026-12-05T00:00:00+01:00");
+const REGISTRATION_END_AT = new Date("2026-12-19T23:59:59+01:00");
+
+if (Date.now() < REGISTRATION_START_AT.getTime() || Date.now() > REGISTRATION_END_AT.getTime()) {
+  document.querySelector(".question-card").innerHTML = `
+    <h3>Registration is currently closed</h3>
+    <p>Please check back during the next registration window.</p>
+  `;
+  throw new Error("Registration window is closed");
+}
+
 /* ================= QUESTIONS ================= */
 
 const questions = [
