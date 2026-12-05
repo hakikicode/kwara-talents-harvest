@@ -46,6 +46,20 @@
       justify-content: space-between;
       margin-top: 20px;
     }
+
+    .registration-intro { max-width: 620px; margin: 0 auto 24px; text-align: center; }
+    .registration-intro h1 { margin: 12px 0 8px; }
+    .registration-intro p { opacity: .85; }
+    .status-badge { color: #0aec5d; font-size: .8rem; font-weight: 700; letter-spacing: .08em; }
+    .step-labels { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin: 18px 0 8px; }
+    .step-label { padding: 6px 10px; border-radius: 999px; background: #292929; font-size: .75rem; opacity: .7; }
+    .step-label.active { background: var(--gold); color: #000; opacity: 1; }
+    #saveStatus { opacity: .65; }
+    .talent-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+    .talent-option { padding: 12px 8px; border: 1px solid #555; border-radius: 10px; cursor: pointer; text-align: center; background: transparent; color: inherit; }
+    .talent-option.selected { border-color: var(--gold); background: rgba(212,175,55,.18); }
+    .review-list { text-align: left; display: grid; gap: 8px; }
+    .review-row { padding: 10px; border-radius: 8px; background: rgba(255,255,255,.06); }
   </style>
 </head>
 
@@ -59,6 +73,14 @@
 </header>
 
 <section class="hero">
+
+  <div class="registration-intro">
+    <span class="status-badge">● REGISTRATION OPEN</span>
+    <h1>Join Kwara Talent Harvest Season 7.0</h1>
+    <p>Complete your application in a few minutes. Screening starts immediately after submission.</p>
+    <div class="step-labels" id="stepLabels"></div>
+    <small id="saveStatus">Your progress is saved automatically on this device.</small>
+  </div>
 
   <div class="progress">
     <div id="bar"></div>

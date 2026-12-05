@@ -14,6 +14,7 @@ const popup = document.getElementById("flashPopup");
 const popupTitle = document.getElementById("popupTitle");
 const popupCountdown = document.getElementById("popupCountdown");
 const pageCountdown = document.getElementById("pageCountdown");
+const contestantsMessage = document.getElementById("contestantsMessage");
 const voteLinks = document.querySelectorAll('a[href="vote.html"], a.vote-entry[href="vote.html"]');
 const registerButtons = document.querySelectorAll('a[href="register.html"]');
 const timelineItems = document.querySelectorAll(".timeline li");
@@ -221,7 +222,18 @@ function loadContestants() {
   const container = document.getElementById("contestants");
   if (!container) return;
 
+  if (isRegistrationOpen()) {
+    container.innerHTML = "";
+    if (contestantsMessage) {
+      contestantsMessage.textContent = "Approved contestants will be announced here after registration closes and screening is completed.";
+    }
+    return;
+  }
+
   onValue(ref(db, "contestants"), snap => {
+    if (contestantsMessage) {
+      contestantsMessage.textContent = "These are the approved contestants selected after registration and screening.";
+    }
     container.innerHTML = "";
 
     const data = snap.val() || {};
