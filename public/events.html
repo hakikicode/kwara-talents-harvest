@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Events & Updates – Kwara Talent Harvest Season 7.0</title>
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="stylesheet" href="styles/theme.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/mobile.css">
+  <style>
+    .events-page { max-width: 1100px; margin: 0 auto; padding: 40px 20px; }
+    .events-hero { text-align: center; padding: 36px 20px; background: linear-gradient(135deg, rgba(11,122,60,.75), rgba(14,14,14,.9)); border-radius: 18px; }
+    .events-hero h1 { color: var(--gold); margin-bottom: 8px; }
+    .events-hero p { max-width: 700px; margin: auto; opacity: .85; }
+    .events-nav { display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin:24px 0 8px; }
+    .events-nav a { padding:9px 14px; border-radius:999px; background:rgba(255,255,255,.07); }
+    .events-nav a:hover, .events-nav a.active { background:var(--gold); color:#111; }
+    .events-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:18px; margin-top:20px; }
+    .event-card { overflow:hidden; border:1px solid rgba(255,255,255,.1); border-radius:14px; background:rgba(255,255,255,.05); }
+    .event-card img { width:100%; height:165px; object-fit:cover; }
+    .event-card-content { padding:18px; }
+    .event-card h3 { color:var(--gold); margin-top:0; }
+    .event-badge { display:inline-block; padding:4px 9px; border-radius:999px; background:var(--green); font-size:.72rem; font-weight:700; margin-bottom:10px; }
+    .event-badge.future { background:#555; }
+    .events-divider { width:180px; height:2px; margin:44px auto; background:linear-gradient(90deg,transparent,var(--gold),transparent); }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <a href="index.html"><img src="assets/logo.png" alt="Kwara Talent Harvest logo" style="width:100px"></a>
+    <nav>
+    <a href="index.html#about">About</a>
+      <a href="#" class="btn secondary vote-closed" aria-disabled="true">Voting Closed</a>
+      <a href="event.html" class="btn secondary">Grand Finale</a>
+      <a href="events.html" class="btn secondary">Events & Updates</a>
+      <a href="register.html" class="btn register-now">Register Now</a>
+    </nav>
+  </header>
+
+  <main class="events-page">
+    <section class="events-hero">
+      <span class="event-badge">SEASON 7.0</span>
+      <h1>Events & Updates</h1>
+      <p>Follow the Kwara Talent Harvest journey, discover what is happening now, and explore memories from previous sessions.</p>
+    </section>
+
+    <nav class="events-nav" aria-label="Events sections">
+      <a href="#current" class="active">Current Session</a>
+      <a href="#updates">News & Updates</a>
+      <a href="#previous-sessions">Previous Sessions</a>
+    </nav>
+
+    <section id="current">
+      <h2>Current Session</h2>
+      <div class="events-grid">
+        <article class="event-card"><div class="event-card-content"><span class="event-badge">Ongoing</span><h3>Registration & Screening</h3><p>Registration runs from December 5–11, 2026. Screening begins immediately after applications are received.</p><a href="register.html" class="btn primary">Register Now</a></div></article>
+        <article class="event-card"><div class="event-card-content"><span class="event-badge future">Coming Next</span><h3>Audition</h3><p>Audition details will be announced after screening is completed.</p></div></article>
+        <article class="event-card"><div class="event-card-content"><span class="event-badge future">To Be Announced</span><h3>Voting</h3><p>Voting dates will be announced after screening and audition.</p></div></article>
+      </div>
+    </section>
+
+    <div class="events-divider"></div>
+
+    <section id="updates">
+      <h2>News & Updates</h2>
+      <div class="events-grid">
+        <article class="event-card"><img src="assets/Website design _20261202_000101_0000.webp" alt="Season 7 registration"><div class="event-card-content"><h3>Season 7.0 is open</h3><p>Submit your application, complete the social tasks, and join the community for announcements.</p></div></article>
+        <article class="event-card"><img src="assets/Website design _20261202_000036_0000.webp" alt="Talent screening"><div class="event-card-content"><h3>Screening starts immediately</h3><p>Applications are reviewed as they arrive. Approved contestants will be announced after registration closes.</p></div></article>
+        <article class="event-card"><img src="assets/Wide hero slider 3.webp" alt="Prize opportunity"><div class="event-card-content"><h3>₦1,000,000 prize opportunity</h3><p>Selected talents can also receive additional deals, exposure, and benefits.</p></div></article>
+      </div>
+    </section>
+
+    <div class="events-divider"></div>
+
+    <section id="previous-sessions">
+      <h2>Previous Sessions</h2>
+      <p>Explore highlights and memories from earlier Kwara Talent Harvest editions.</p>
+      <div class="events-grid">
+        <article class="event-card"><img src="events/kth 1.jpg" alt="Previous event highlight"><div class="event-card-content"><h3>Previous Event Highlights</h3><p>Celebrating talents and performances from earlier sessions.</p></div></article>
+        <article class="event-card"><img src="events/kth 7.jpg" alt="Previous contestant"><div class="event-card-content"><h3>Past Contestants</h3><p>Memories from contestants who brought their creativity to the stage.</p></div></article>
+        <article class="event-card"><img src="events/kth 13.jpg" alt="Previous finale memory"><div class="event-card-content"><h3>Event Memories</h3><p>More moments from the Kwara Talent Harvest journey.</p></div></article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <img src="assets/logo.png" alt="Kwara Talent Harvest logo" class="footer-logo">
+      <p class="footer-title">Kwara Talent Harvest <span>Season 7.0</span></p>
+      <p class="footer-copy">Discovering talent. Creating opportunities. Building stars.</p>
+      <div class="footer-links"><a href="index.html">Home</a><a href="event.html">Grand Finale</a><a href="register.html">Register Now</a></div>
+      <p class="footer-credit">© 2026 Kwara Talent Harvest • Powered by Hakiki Studios</p>
+    </div>
+  </footer>
+</body>
+</html>

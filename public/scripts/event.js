@@ -1,6 +1,6 @@
 const TICKET_PRICE = 5000;
 const MAX_TICKETS_PER_CONTESTANT = 20;
-const EVENT_DATE = new Date("2026-05-16T02:00:00+01:00");
+const EVENT_DATE = null;
 
 import { db } from "../firebase/setup.js";
 import {
@@ -89,6 +89,13 @@ if (ticketQtyInput) {
 
 // Load contestants from local JSON with event folder images
 async function loadContestants() {
+  if (!EVENT_DATE) {
+    if (list) {
+      list.innerHTML = '<div class="empty-state">Grand Finale ticketing will open after all event stages are completed and the finale details are announced.</div>';
+    }
+    return;
+  }
+
   try {
     try {
       const res = await fetch("events/contestants.json");
@@ -107,7 +114,7 @@ async function loadContestants() {
     }
 
     const eventDateEl = document.getElementById("eventDate");
-    if (eventDateEl) {
+    if (eventDateEl && EVENT_DATE) {
       eventDateEl.textContent = formatEventDate(EVENT_DATE);
     }
 

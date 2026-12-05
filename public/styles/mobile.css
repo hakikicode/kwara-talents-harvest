@@ -40,6 +40,7 @@
   .nav nav { width: 100%; justify-content: flex-end; gap: 4px; }
   .nav nav > a:not(.btn) { padding: 7px 6px; font-size: .8rem; }
   .nav .btn.secondary, .nav .register-now { padding: 8px 10px; font-size: .8rem; }
+  body > section:not(.hero):not(.timeline-section)::before { margin-bottom: 22px; }
 }
 /* =========================
    MOBILE SCROLL ADJUSTMENTS

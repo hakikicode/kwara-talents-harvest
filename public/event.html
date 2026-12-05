@@ -2,10 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Grand Finale Event – Kwara Talent Harvest</title>
+  <title>Grand Finale – Kwara Talent Harvest Season 7.0</title>
   <meta name="viewport" content="width=device-width">
   <link rel="icon" href="assets/favicon.png">
   <link rel="stylesheet" href="styles/voting.css">
+  <link rel="stylesheet" href="styles/theme.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/mobile.css">
   <style>
     .event-banner {
       display: flex;
@@ -655,52 +658,86 @@
     .close:hover {
       color: #22c55e;
     }
+
+    .event-nav { display:flex; justify-content:center; gap:10px; flex-wrap:wrap; padding:14px 20px; background:#101815; border-bottom:1px solid rgba(212,175,55,.2); }
+    .event-nav a { padding:8px 14px; border-radius:999px; color:#fff; background:rgba(255,255,255,.07); transition:.2s ease; }
+    .event-nav a:hover, .event-nav a.active { background:#d4af37; color:#111; }
+    .event-hub { max-width:1100px; margin:0 auto; padding:36px 20px; }
+    .event-hub h2 { color:#d4af37; margin-bottom:8px; }
+    .event-hub-intro { max-width:700px; opacity:.8; }
+    .event-status-grid, .news-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:18px; margin-top:24px; }
+    .event-info-card, .news-card { padding:20px; border-radius:14px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1); }
+    .event-info-card h3, .news-card h3 { color:#d4af37; margin-top:0; }
+    .event-label { display:inline-block; padding:4px 9px; border-radius:999px; background:#0b7a3c; font-size:.72rem; font-weight:700; margin-bottom:10px; }
+    .event-label.future { background:#555; }
+    .news-card img { width:100%; height:150px; object-fit:cover; border-radius:10px; margin-bottom:12px; }
+    .event-divider { width:min(180px,35%); height:2px; margin:12px auto 34px; background:linear-gradient(90deg,transparent,#d4af37,transparent); opacity:.6; }
+    @media (max-width:600px) { .event-hub { padding:26px 14px; } }
   </style>
 </head>
 <body>
 
-<header class="top">
-  <a href="index.html">
-    <div class="event-banner">
-  <div class="event-banner-left">
-    <img src="assets/logo.png" class="banner-logo" alt="Logo">
+<header class="nav">
+  <div style="display:flex;align-items:center;gap:10px">
+    <a href="index.html" class="">
+      <img src="assets/logo.png" alt="KTH Logo" style="width:110px;margin-bottom:10px">
+    </a>
+    <strong></strong>
   </div>
-  </a>
-  
+  <nav>
+    <a href="index.html#about">About</a>
+    <a href="#" class="btn secondary vote-closed" aria-disabled="true">Voting Closed</a>
+    <a href="event.html" class="btn secondary">Grand Finale</a>
+    <a href="events.html" class="btn secondary">Events & Updates</a>
+    <a href="register.html" class="btn register-now">Register Now</a>
+  </nav>
+</header>
+
+<div class="event-banner">
   <div class="event-banner-center">
-    <h1>Grand Finale Event</h1>
-    <p>Kwara Talent Harvest 2026</p>
+    <h1>Grand Finale</h1>
+    <p>Kwara Talent Harvest Season 7.0</p>
   </div>
   <div class="event-banner-right">
     <div class="quick-info">
       <div class="info-item">
-        <span class="info-label">Date</span>
-        <span class="info-value" id="eventDate">May 16</span>
+        <span class="info-label">Session</span>
+        <span class="info-value" id="eventDate">Season 7.0</span>
       </div>
       <div class="info-item">
-        <span class="info-label">Price</span>
-        <span class="info-value">₦5,000</span>
+        <span class="info-label">Prize</span>
+        <span class="info-value">₦1M</span>
       </div>
       <div class="info-item">
-        <span class="info-label">Available</span>
-        <span class="info-value">400</span>
+        <span class="info-label">Status</span>
+        <span class="info-value">Upcoming</span>
       </div>
     </div>
   </div>
 </div>
 
-<div class="flash-banner">
+<div class="flash-banner" aria-label="Grand Finale announcement notice">
   <div class="flash-content">
-    <span class="flash-icon">🎟️</span>
+    <span class="flash-icon">🎭</span>
     <div class="flash-text">
-      <strong>Secure Your Seat Now!</strong>
-      <p>Support your favorite talent. Only 20 tickets per contestant — get yours before they sell out!</p>
+      <strong>Grand Finale Announcement</strong>
+      <p>The finale date, venue, and ticket details will be announced after all event stages are completed.</p>
     </div>
-    <a href="ticket-status.html" class="btn secondary" style="margin-top: 1rem; width: 100%; text-align: center;">Check Ticket Status</a>
   </div>
 </div>
 
-</header>
+<main class="event-hub">
+  <section id="finale-announcement">
+    <span class="event-label future">UPCOMING GRAND FINALE · SEASON 7.0</span>
+    <h2>Prepare for the Grand Finale</h2>
+    <p class="event-hub-intro">The biggest celebration of Kwara Talent Harvest Season 7.0 is coming. Get ready to support the selected talents as they take the final stage.</p>
+    <div class="event-status-grid">
+      <article class="event-info-card"><h3>Finale Details</h3><p>The date, venue, and ticket price will be announced after voting is completed.</p></article>
+      <article class="event-info-card"><h3>Prepare to Attend</h3><p>Follow our official channels and join the community so you do not miss the announcement.</p></article>
+      <article class="event-info-card"><h3>Ticketing</h3><p>Ticket sales and ticket status checking will open when the Grand Finale details are officially announced.</p><a href="ticket-status.html" class="btn secondary">Check Ticket Status</a></article>
+    </div>
+  </section>
+</main>
 
 
 <section class="grid" id="contestants"></section>
@@ -745,5 +782,19 @@
 <script src="https://js.paystack.co/v1/inline.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <script type="module" src="scripts/event.js"></script>
+
+<footer class="event-footer">
+  <div class="footer-content">
+    <img src="assets/logo.png" alt="Kwara Talent Harvest logo" class="footer-logo">
+    <p class="footer-title">Kwara Talent Harvest <span>Season 7.0</span></p>
+    <p class="footer-copy">Discovering talent. Creating opportunities. Building stars.</p>
+    <div class="footer-links">
+      <a href="index.html#about">About</a>
+      <a href="events.html">Events & Updates</a>
+      <a href="register.html">Register Now</a>
+    </div>
+    <p class="footer-credit">© 2026 Kwara Talent Harvest • Powered by Hakiki Studios</p>
+  </div>
+</footer>
 </body>
 </html>
