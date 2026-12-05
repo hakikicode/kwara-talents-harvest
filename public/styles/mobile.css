@@ -35,6 +35,11 @@
 @media(max-width:600px){
   .grid span{display:block;margin:5px}
   .hero h1{font-size:28px}
+
+  .nav { align-items: flex-start; padding: 10px 16px; gap: 10px; }
+  .nav nav { width: 100%; justify-content: flex-end; gap: 4px; }
+  .nav nav > a:not(.btn) { padding: 7px 6px; font-size: .8rem; }
+  .nav .btn.secondary, .nav .register-now { padding: 8px 10px; font-size: .8rem; }
 }
 /* =========================
    MOBILE SCROLL ADJUSTMENTS
