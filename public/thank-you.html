@@ -107,6 +107,16 @@
       transform: scale(1.2);
     }
 
+    .reference {
+      display: inline-block;
+      padding: 10px 14px;
+      border: 1px solid #d4af37;
+      border-radius: 10px;
+      color: #ffcf4a;
+      font-weight: 700;
+      letter-spacing: .05em;
+    }
+
     footer {
       margin-top: 18px;
       font-size: 0.8rem;
@@ -125,6 +135,9 @@
       Your journey to stardom has officially begun.
     </p>
 
+    <p>Your application reference:</p>
+    <div class="reference" id="reference">Preparing reference…</div>
+
     <ul class="steps">
       <li>✅ Your registration has been received</li>
       <li>📲 Join the public WhatsApp community below</li>
@@ -137,6 +150,10 @@
       class="btn primary"
     >
       Join Contestants WhatsApp Community
+    </a>
+
+    <a id="whatsappConfirm" href="#" target="_blank" class="btn whatsapp">
+      Send confirmation on WhatsApp
     </a>
 
     <a href="index.html" class="btn secondary">
@@ -153,6 +170,19 @@
       © 2026 Kwara Talent Harvest • Season 7.0 - Designed By Hakiki Studio
     </footer>
   </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const reference = params.get("ref") || localStorage.getItem("kth-registration-reference") || "Not available";
+    const whatsapp = params.get("whatsapp");
+    document.getElementById("reference").textContent = reference;
+    if (whatsapp) {
+      const message = `Hello Kwara Talent Harvest, I have completed my Season 7.0 registration. My application reference is ${reference}.`;
+      document.getElementById("whatsappConfirm").href = `https://wa.me/${whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(message)}`;
+    } else {
+      document.getElementById("whatsappConfirm").style.display = "none";
+    }
+  </script>
 
 </body>
 </html>
