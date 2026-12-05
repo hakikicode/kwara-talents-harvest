@@ -185,7 +185,18 @@ function getFilteredContestants() {
         return false;
       }
 
-      if (filter !== "all" && (contestant.status || "pending") !== filter) {
+      const status = contestant.status || "pending";
+      const incomplete = !contestant.full_name || !contestant.age || !contestant.whatsapp ||
+        !contestant.talents?.length || !contestant.social_tasks?.instagram?.username ||
+        !contestant.social_tasks?.instagram?.proof || !contestant.social_tasks?.tiktok?.username ||
+        !contestant.social_tasks?.tiktok?.proof || !contestant.social_tasks?.youtube?.username ||
+        !contestant.social_tasks?.youtube?.proof;
+
+      if (filter === "incomplete" && !incomplete) {
+        return false;
+      }
+
+      if (filter !== "all" && filter !== "incomplete" && status !== filter) {
         return false;
       }
 

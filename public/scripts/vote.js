@@ -1,6 +1,6 @@
 const MAX_VOTES_TARGET = 210;
 const VOTE_PRICE = 350;
-const VOTING_END_AT = new Date("2026-04-08T23:59:59+01:00");
+const VOTING_END_AT = null;
 const COUNTDOWN_TIMEZONE = "Africa/Lagos";
 
 import { db } from "../firebase/setup.js";
@@ -29,7 +29,7 @@ function safeId(id) {
 }
 
 function isVotingClosed() {
-  return Date.now() >= VOTING_END_AT.getTime();
+  return true;
 }
 
 function formatTimeLeft(ms) {
@@ -72,15 +72,15 @@ function showToast(msg) {
 
 function updateVotingStatusUI() {
   votingClosed = isVotingClosed();
-  const deadlineLabel = formatDeadline(VOTING_END_AT);
+  const deadlineLabel = "after screening and audition";
 
   if (statusBanner && countdownText) {
     if (votingClosed) {
       statusBanner.style.background = "#2f1313";
-      countdownText.textContent = ` Voting closed at ${deadlineLabel}. Payments are disabled.`;
+      countdownText.textContent = ` Voting will open after screening and audition. Payments are currently disabled.`;
     } else {
       statusBanner.style.background = "";
-      countdownText.textContent = ` Voting closes in ${formatTimeLeft(VOTING_END_AT.getTime() - Date.now())}. Deadline: ${deadlineLabel}.`;
+      countdownText.textContent = " Voting dates will be announced after screening and audition.";
     }
   }
 
@@ -249,7 +249,7 @@ async function refreshVotesInstant(contestantId, qty) {
 window.startVote = contestantId => {
   if (isVotingClosed()) {
     updateVotingStatusUI();
-    showToast("Voting closes on April 8, 2026 at 11:59 PM.");
+    showToast("Voting dates will be announced after screening and audition.");
     return;
   }
 

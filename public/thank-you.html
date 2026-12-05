@@ -178,7 +178,9 @@
     document.getElementById("reference").textContent = reference;
     if (whatsapp) {
       const message = `Hello Kwara Talent Harvest, I have completed my Season 7.0 registration. My application reference is ${reference}.`;
-      document.getElementById("whatsappConfirm").href = `https://wa.me/${whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(message)}`;
+      const digits = whatsapp.replace(/\D/g, "");
+      const internationalNumber = digits.startsWith("0") ? `234${digits.slice(1)}` : digits;
+      document.getElementById("whatsappConfirm").href = `https://wa.me/${internationalNumber}?text=${encodeURIComponent(message)}`;
     } else {
       document.getElementById("whatsappConfirm").style.display = "none";
     }
