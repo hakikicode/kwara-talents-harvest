@@ -3,6 +3,7 @@ import { ref, push } from "https://www.gstatic.com/firebasejs/12.8.0/firebase-da
 
 const REGISTRATION_START_AT = new Date("2026-12-05T00:00:00+01:00");
 const REGISTRATION_END_AT = new Date("2026-12-19T23:59:59+01:00");
+const DRAFT_KEY = "kth-season-7-registration-draft";
 
 if (Date.now() < REGISTRATION_START_AT.getTime() || Date.now() > REGISTRATION_END_AT.getTime()) {
   document.querySelector(".question-card").innerHTML = `
@@ -82,11 +83,14 @@ const questions = [
 /* ================= STATE ================= */
 
 let current = 0;
-const answers = {};
+let reviewMode = false;
+const answers = JSON.parse(localStorage.getItem(DRAFT_KEY) || "{}");
 
 const questionEl = document.getElementById("question");
 const inputArea = document.getElementById("input-area");
 const bar = document.getElementById("bar");
+const stepLabels = document.getElementById("stepLabels");
+const saveStatus = document.getElementById("saveStatus");
 
 document.getElementById("backBtn").onclick = prev;
 document.getElementById("nextBtn").onclick = next;
@@ -96,9 +100,19 @@ render();
 /* ================= RENDER ================= */
 
 function render() {
+  if (reviewMode) {
+    renderReview();
+    return;
+  }
   const step = questions[current];
   questionEl.textContent = step.q;
   inputArea.innerHTML = "";
+
+  if (stepLabels) {
+    stepLabels.innerHTML = questions.map((item, index) =>
+      `<span class="step-label ${index === current ? "active" : ""}">${index + 1}. ${item.q.split("?")[0].slice(0, 18)}</span>`
+    ).join("");
+  }
 
   let input;
 
@@ -115,24 +129,22 @@ function render() {
 
   /* ===== MULTI SELECT DROPDOWN ===== */
 else if (step.type === "select-multi") {
-  input = document.createElement("select");
-  input.multiple = true;
-  input.style.width = "100%";
-  input.style.padding = "8px";
-  input.style.borderRadius = "6px";
-  
+  input = document.createElement("div");
+  input.className = "talent-grid";
   step.options.forEach(o => {
-    const option = document.createElement("option");
+    const option = document.createElement("button");
+    option.type = "button";
+    option.className = `talent-option ${answers.talents?.includes(o) ? "selected" : ""}`;
     option.value = o;
     option.textContent = o;
-    if (answers.talents?.includes(o)) option.selected = true;
+    option.onclick = () => {
+      answers.talents = answers.talents || [];
+      answers.talents = answers.talents.includes(o) ? answers.talents.filter(item => item !== o) : [...answers.talents, o];
+      saveDraft();
+      render();
+    };
     input.appendChild(option);
   });
-
-  input.onchange = () => {
-    answers.talents = [...input.selectedOptions].map(o => o.value);
-    render(); // re-render to show "Others" input
-  };
 
   // Show "Others" input if selected
   if (answers.talents?.includes("Others")) {
@@ -169,7 +181,28 @@ else if (step.type === "select-multi") {
   }
 
   inputArea.appendChild(input);
+  inputArea.querySelectorAll("input, select, textarea").forEach(field => {
+    field.addEventListener("input", saveDraft);
+    field.addEventListener("change", saveDraft);
+  });
   bar.style.width = ((current + 1) / questions.length) * 100 + "%";
+}
+
+function saveDraft() {
+  localStorage.setItem(DRAFT_KEY, JSON.stringify(answers));
+  if (saveStatus) saveStatus.textContent = "Progress saved on this device.";
+}
+
+function renderReview() {
+  questionEl.textContent = "Review your application";
+  inputArea.innerHTML = `<p>Please confirm your details before submitting.</p><div class="review-list">${[
+    ["Full name", answers.fullName], ["Stage name", answers.stageName || "—"], ["Age", answers.age],
+    ["WhatsApp", answers.whatsapp], ["Talent categories", answers.talents?.join(", ")],
+    ["Instagram", answers.instagram_username], ["TikTok", answers.tiktok_username], ["YouTube", answers.youtube_username]
+  ].map(([label, value]) => `<div class="review-row"><strong>${label}:</strong> ${value || "—"}</div>`).join("")}</div>`;
+  bar.style.width = "100%";
+  if (stepLabels) stepLabels.innerHTML = `<span class="step-label active">Final review</span>`;
+  document.getElementById("nextBtn").textContent = "Submit application";
 }
 
 /* ================= VALIDATION ================= */
@@ -220,17 +253,30 @@ function validate() {
 /* ================= NAVIGATION ================= */
 
 function next() {
+  if (reviewMode) {
+    submit();
+    return;
+  }
   if (!validate()) return;
 
   if (current < questions.length - 1) {
     current++;
     render();
   } else {
-    submit();
+    reviewMode = true;
+    render();
   }
+  saveDraft();
 }
 
 function prev() {
+  if (reviewMode) {
+    reviewMode = false;
+    current = questions.length - 1;
+    document.getElementById("nextBtn").textContent = "Next";
+    render();
+    return;
+  }
   if (current > 0) {
     current--;
     render();
@@ -241,6 +287,7 @@ function prev() {
 
 async function submit() {
   try {
+    const reference = `KTH7-${Date.now().toString(36).toUpperCase()}`;
     await push(ref(db, "contestants"), {
       full_name: answers.fullName,
       stage_name: answers.stageName || "",
@@ -268,11 +315,14 @@ async function submit() {
 
       status: "pending",
       votes: 0,
-      created_at: Date.now()
+      created_at: Date.now(),
+      applicant_reference: reference
     });
 
-    // Redirect to thank-you page instead of whatsapp
-    window.location.href = "thank-you.html";
+    localStorage.removeItem(DRAFT_KEY);
+    localStorage.setItem("kth-registration-reference", reference);
+
+    window.location.href = `thank-you.html?ref=${encodeURIComponent(reference)}&whatsapp=${encodeURIComponent(answers.whatsapp)}`;
 
   } catch (e) {
     alert("Submission failed. Please try again.");
