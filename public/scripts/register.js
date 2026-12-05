@@ -2,7 +2,7 @@ import { db } from "../firebase/setup.js";
 import { ref, push } from "https://www.gstatic.com/firebasejs/12.8.0/firebase-database.js";
 
 const REGISTRATION_START_AT = new Date("2026-12-05T00:00:00+01:00");
-const REGISTRATION_END_AT = new Date("2026-12-19T23:59:59+01:00");
+const REGISTRATION_END_AT = new Date("2026-12-11T23:59:59+01:00");
 const DRAFT_KEY = "kth-season-7-registration-draft";
 
 if (Date.now() < REGISTRATION_START_AT.getTime() || Date.now() > REGISTRATION_END_AT.getTime()) {
@@ -40,16 +40,19 @@ const questions = [
     type: "select-multi",
     required: true,
     options: [
-      "Music",
-      "Dance",
+      "Singing",
+      "Dancing",
       "Comedy",
-      "Modelling",
-      "Chant",
-      "Art",
+      "Rap",
       "Acting",
+      "Chanting",
       "Spoken Word",
-      "DJing",
-      "Magic",
+      "Instrumentals",
+      "Poetry",
+      "Content Creation",
+      "Fashion",
+      "Modelling",
+      "Creative Art",
       "Others"
     ]
   },

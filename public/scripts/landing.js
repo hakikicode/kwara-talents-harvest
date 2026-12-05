@@ -3,7 +3,7 @@ import { ref, onValue } from "https://www.gstatic.com/firebasejs/12.8.0/firebase
 
 const popupKey = "kth_flash_seen";
 const REGISTRATION_START_AT = new Date("2026-12-05T00:00:00+01:00");
-const REGISTRATION_END_AT = new Date("2026-12-19T23:59:59+01:00");
+const REGISTRATION_END_AT = new Date("2026-12-11T23:59:59+01:00");
 const VOTING_END_AT = new Date("2026-04-08T23:59:59+01:00");
 const COUNTDOWN_TIMEZONE = "Africa/Lagos";
 
