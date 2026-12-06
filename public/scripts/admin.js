@@ -600,14 +600,40 @@ window.closeModal = function closeModal() {
 };
 
 window.approveContestant = async function approveContestant(id) {
+  const contestant = contestantData[id];
+  if (!contestant) {
+    setMessage("Contestant could not be found in the current list.", true);
+    return;
+  }
+
+  if (!confirm(`Approve ${contestant.full_name || contestant.stage_name || id}?`)) return;
+
+  const approveButton = document.querySelector(`button[onclick="approveContestant('${id}')"]`);
+  if (approveButton) {
+    approveButton.disabled = true;
+    approveButton.textContent = "Approving…";
+  }
+
   try {
-    await apiPost("/api/admin-update-contestant", {
+    const result = await apiPost("/api/admin-update-contestant", {
       contestantId: id,
       updates: { status: "approved" }
     });
-    setMessage("Contestant approved.");
+
+    contestantData[id] = {
+      ...contestantData[id],
+      ...(result.updates || {}),
+      status: "approved"
+    };
+    renderStats();
+    renderContestants();
+    setMessage(`${contestant.full_name || contestant.stage_name || "Contestant"} approved successfully.`);
   } catch (err) {
     setMessage(err.message || "Failed to approve contestant.", true);
+    if (approveButton) {
+      approveButton.disabled = false;
+      approveButton.textContent = "Approve";
+    }
   }
 };
 
