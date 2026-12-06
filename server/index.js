@@ -87,6 +87,8 @@ app.post("/api/registrations", (req, res) => {
 
 // Admin Login Endpoint
 app.post("/api/admin/login", adminLoginHandler);
+// Keep the frontend/Vercel login path working in local Express development too.
+app.post("/api/admin-login", adminLoginHandler);
 
 app.post("/api/approve-payment", approvePaymentHandler);
 app.post("/api/reject-payment", rejectPaymentHandler);

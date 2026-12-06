@@ -1,5 +1,5 @@
 import { db } from "../firebase/setup.js";
-import { ref, push } from "https://www.gstatic.com/firebasejs/12.8.0/firebase-database.js";
+import { ref, push, get } from "https://www.gstatic.com/firebasejs/12.8.0/firebase-database.js";
 
 const REGISTRATION_START_AT = new Date("2026-12-05T00:00:00+01:00");
 const REGISTRATION_END_AT = new Date("2026-12-11T23:59:59+01:00");
@@ -87,6 +87,7 @@ const questions = [
 
 let current = 0;
 let reviewMode = false;
+let isSubmitting = false;
 const answers = JSON.parse(localStorage.getItem(DRAFT_KEY) || "{}");
 
 const questionEl = document.getElementById("question");
@@ -236,11 +237,12 @@ function validate() {
 
     // WhatsApp number validation (Nigeria 11-14 digits)
     if (step.id === "whatsapp") {
-      const regex = /^\d{11,14}$/;
-      if (!regex.test(answers.whatsapp)) {
-        alert("Please enter a valid WhatsApp number");
+      const normalizedPhone = normalizePhone(answers.whatsapp);
+      if (!/^0\d{10}$/.test(normalizedPhone)) {
+        alert("Please enter a valid Nigerian WhatsApp number, e.g. 08012345678");
         return false;
       }
+      answers.whatsapp = normalizedPhone;
     }
 
     // Other simple required text fields
@@ -251,6 +253,100 @@ function validate() {
   }
 
   return true;
+}
+
+function normalizePhone(value) {
+  const digits = String(value || "").replace(/\D/g, "");
+  if (digits.startsWith("234") && digits.length === 13) return `0${digits.slice(3)}`;
+  return digits;
+}
+
+function normalizeUsername(value) {
+  return String(value || "").trim().replace(/^@+/, "").toLowerCase();
+}
+
+function normalizeUrl(value) {
+  try {
+    const url = new URL(String(value || "").trim());
+    return url.href.replace(/\/$/, "").toLowerCase();
+  } catch {
+    return "";
+  }
+}
+
+function isPlatformUrl(value, platform) {
+  try {
+    const url = new URL(value);
+    const host = url.hostname.toLowerCase().replace(/^www\./, "");
+    const allowed = {
+      instagram: ["instagram.com"],
+      tiktok: ["tiktok.com"],
+      youtube: ["youtube.com", "youtu.be"]
+    }[platform];
+    return Boolean(allowed?.some(domain => host === domain || host.endsWith(`.${domain}`)));
+  } catch {
+    return false;
+  }
+}
+
+function validateApplication() {
+  const age = Number(answers.age);
+  if (!answers.fullName || answers.fullName.trim().length < 2) {
+    alert("Please enter your full name");
+    return false;
+  }
+  if (!Number.isInteger(age) || age < 5 || age > 100) {
+    alert("Please enter a valid age between 5 and 100");
+    return false;
+  }
+
+  answers.whatsapp = normalizePhone(answers.whatsapp);
+  if (!/^0\d{10}$/.test(answers.whatsapp)) {
+    alert("Please enter a valid Nigerian WhatsApp number, e.g. 08012345678");
+    return false;
+  }
+
+  const socialPlatforms = ["instagram", "tiktok", "youtube"];
+  for (const platform of socialPlatforms) {
+    const username = normalizeUsername(answers[`${platform}_username`]);
+    const proof = normalizeUrl(answers[`${platform}_proof`]);
+    if (!/^[a-z0-9._-]{2,50}$/.test(username)) {
+      alert(`Please enter a valid ${platform} username without a full URL`);
+      return false;
+    }
+    if (!proof || !isPlatformUrl(proof, platform)) {
+      alert(`Please enter a valid ${platform} proof link from ${platform}.com`);
+      return false;
+    }
+    answers[`${platform}_username`] = username;
+    answers[`${platform}_proof`] = proof;
+  }
+
+  return true;
+}
+
+async function checkForDuplicateRegistration() {
+  const snapshot = await get(ref(db, "contestants"));
+  const contestants = Object.values(snapshot.val() || {});
+  const phone = normalizePhone(answers.whatsapp);
+  const usernames = ["instagram", "tiktok", "youtube"].map(platform => normalizeUsername(answers[`${platform}_username`])).filter(Boolean);
+  const proofs = ["instagram", "tiktok", "youtube"].map(platform => normalizeUrl(answers[`${platform}_proof`])).filter(Boolean);
+
+  const duplicate = contestants.find(contestant => {
+    if (normalizePhone(contestant.whatsapp) === phone) return true;
+    return ["instagram", "tiktok", "youtube"].some((platform, index) => {
+      const existingUsername = normalizeUsername(contestant.social_tasks?.[platform]?.username);
+      const existingProof = normalizeUrl(contestant.social_tasks?.[platform]?.proof);
+      return (usernames[index] && usernames[index] === existingUsername) ||
+        (proofs[index] && proofs[index] === existingProof);
+    });
+  });
+
+  if (duplicate) {
+    alert("A registration already exists with this WhatsApp number, social username, or proof link. Please contact the organizers if you believe this is an error.");
+    return true;
+  }
+  return false;
 }
 
 /* ================= NAVIGATION ================= */
@@ -289,7 +385,18 @@ function prev() {
 /* ================= SUBMIT ================= */
 
 async function submit() {
+  if (isSubmitting) return;
+  isSubmitting = true;
+  const submitButton = document.getElementById("nextBtn");
+  const originalButtonText = submitButton?.textContent || "Submit application";
+  if (submitButton) {
+    submitButton.disabled = true;
+    submitButton.textContent = "Submitting…";
+  }
+
   try {
+    if (!validateApplication()) return;
+    if (await checkForDuplicateRegistration()) return;
     const reference = `KTH7-${Date.now().toString(36).toUpperCase()}`;
     await push(ref(db, "contestants"), {
       full_name: answers.fullName,
@@ -330,5 +437,11 @@ async function submit() {
   } catch (e) {
     alert("Submission failed. Please try again.");
     console.error(e);
+  } finally {
+    if (submitButton) {
+      submitButton.disabled = false;
+      submitButton.textContent = originalButtonText;
+    }
+    isSubmitting = false;
   }
 }
