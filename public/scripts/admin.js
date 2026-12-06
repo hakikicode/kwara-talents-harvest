@@ -1025,6 +1025,116 @@ window.exportZeroVoteCSV = function exportZeroVoteCSV() {
   URL.revokeObjectURL(url);
 };
 
+window.generateZeroVotePDF = function generateZeroVotePDF() {
+  try {
+    const zeroVoteContestants = Object.entries(contestantData)
+      .filter(([, contestant]) => Number(contestant.votes || 0) <= 0);
+
+    if (!zeroVoteContestants.length) {
+      setMessage("No zero-vote contestants available. Please load contestants first.", true);
+      return;
+    }
+
+    const pdf = new jsPDF({ orientation: "landscape", unit: "mm", format: "a4" });
+    const pageWidth = pdf.internal.pageSize.getWidth();
+    const pageHeight = pdf.internal.pageSize.getHeight();
+    const margin = 10;
+    const columns = [
+      ["Full Name", 42],
+      ["Age", 12],
+      ["Stage Name", 38],
+      ["Reference Number", 37],
+      ["WhatsApp Phone", 32],
+      ["Gender", 22],
+      ["Talents", 63],
+      ["Status", 25]
+    ];
+    const rowHeight = 9;
+    let pageNumber = 1;
+    let y = margin;
+
+    const drawHeader = () => {
+      pdf.setFontSize(15);
+      pdf.setFont(undefined, "bold");
+      pdf.setTextColor(11, 122, 60);
+      pdf.text("Kwara Talent Harvest Season 7.0", margin, y);
+      y += 6;
+      pdf.setFontSize(10);
+      pdf.setTextColor(0, 0, 0);
+      pdf.text("No Vote Contestants", margin, y);
+      pdf.setFont(undefined, "normal");
+      pdf.text(`Generated: ${new Date().toLocaleString()}`, pageWidth - margin, y, { align: "right" });
+      y += 7;
+      drawTableHeader();
+    };
+
+    const drawTableHeader = () => {
+      let x = margin;
+      pdf.setFillColor(11, 122, 60);
+      pdf.setTextColor(255, 255, 255);
+      pdf.rect(margin, y, columns.reduce((sum, [, width]) => sum + width, 0), rowHeight, "F");
+      pdf.setFontSize(8);
+      pdf.setFont(undefined, "bold");
+      columns.forEach(([label, width]) => {
+        pdf.text(label, x + 2, y + 6);
+        x += width;
+      });
+      y += rowHeight;
+      pdf.setTextColor(0, 0, 0);
+      pdf.setFont(undefined, "normal");
+    };
+
+    const drawRow = contestant => {
+      const values = [
+        contestant.full_name || "N/A",
+        contestant.age || "N/A",
+        contestant.stage_name || "N/A",
+        contestant.applicant_reference || "N/A",
+        contestant.whatsapp || "N/A",
+        contestant.gender || "N/A",
+        (contestant.talents || []).join(", ") || "N/A",
+        contestant.status || "pending"
+      ];
+      const wrapped = values.map((value, index) => pdf.splitTextToSize(String(value), columns[index][1] - 4));
+      const height = Math.max(rowHeight, Math.max(...wrapped.map(lines => lines.length * 3.5 + 4)));
+      if (y + height > pageHeight - 15) {
+        pdf.setFontSize(8);
+        pdf.setTextColor(100, 100, 100);
+        pdf.text(`Page ${pageNumber}`, pageWidth - margin, pageHeight - 8, { align: "right" });
+        pageNumber += 1;
+        pdf.addPage();
+        y = margin;
+        drawHeader();
+      }
+
+      let x = margin;
+      pdf.setFillColor(pageNumber % 2 === 0 ? 248 : 238, 248, 242);
+      pdf.rect(margin, y, columns.reduce((sum, [, width]) => sum + width, 0), height, "F");
+      pdf.setDrawColor(205, 205, 205);
+      pdf.rect(margin, y, columns.reduce((sum, [, width]) => sum + width, 0), height);
+      pdf.setFontSize(7.5);
+      wrapped.forEach((lines, index) => {
+        pdf.text(lines, x + 2, y + 4);
+        pdf.line(x, y, x, y + height);
+        x += columns[index][1];
+      });
+      pdf.line(x, y, x, y + height);
+      y += height;
+    };
+
+    drawHeader();
+    zeroVoteContestants.forEach(([, contestant]) => drawRow(contestant));
+    pdf.setFontSize(8);
+    pdf.setTextColor(100, 100, 100);
+    pdf.text(`Page ${pageNumber}`, pageWidth - margin, pageHeight - 8, { align: "right" });
+    pdf.save(`kth-no-vote-contestants-${new Date().toISOString().split("T")[0]}.pdf`);
+    setMessage("✅ No-vote contestant PDF downloaded successfully!");
+  } catch (error) {
+    console.error("No-vote PDF generation error:", error);
+    setMessage(`PDF generation failed: ${error.message}`, true);
+  }
+};
+
 window.generateContestantsPDF = async function generateContestantsPDF() {
   try {
     setMessage("Generating PDF report...", false);
