@@ -1161,6 +1161,110 @@ window.generateContestantsPDF = async function generateContestantsPDF() {
   }
 };
 
+window.generateFullContestantsPDF = function generateFullContestantsPDF() {
+  try {
+    if (!Object.keys(contestantData).length) {
+      setMessage("No contestant data available. Please load contestants first.", true);
+      return;
+    }
+
+    setMessage("Generating full contestant PDF...", false);
+    const pdf = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
+    const pageWidth = pdf.internal.pageSize.getWidth();
+    const pageHeight = pdf.internal.pageSize.getHeight();
+    const margin = 15;
+    const textWidth = pageWidth - margin * 2;
+    let y = margin;
+    let pageNumber = 1;
+
+    const addPageHeader = () => {
+      pdf.setFontSize(16);
+      pdf.setFont(undefined, "bold");
+      pdf.setTextColor(11, 122, 60);
+      pdf.text("Kwara Talent Harvest – Season 7.0", margin, y);
+      pdf.setTextColor(0, 0, 0);
+      y += 7;
+      pdf.setFontSize(9);
+      pdf.setFont(undefined, "normal");
+      pdf.text(`Full contestant registration report | Generated: ${new Date().toLocaleString()}`, margin, y);
+      y += 8;
+      pdf.line(margin, y, pageWidth - margin, y);
+      y += 7;
+    };
+
+    const ensureSpace = height => {
+      if (y + height > pageHeight - 15) {
+        pdf.setFontSize(8);
+        pdf.setTextColor(100, 100, 100);
+        pdf.text(`Page ${pageNumber}`, pageWidth - margin, pageHeight - 8, { align: "right" });
+        pageNumber += 1;
+        pdf.addPage();
+        pdf.setTextColor(0, 0, 0);
+        y = margin;
+        addPageHeader();
+      }
+    };
+
+    const addField = (label, value) => {
+      const lines = pdf.splitTextToSize(`${label}: ${value || "N/A"}`, textWidth);
+      ensureSpace(lines.length * 4.5 + 1);
+      pdf.setFontSize(9);
+      pdf.setFont(undefined, "normal");
+      pdf.text(lines, margin, y);
+      y += lines.length * 4.5 + 1;
+    };
+
+    addPageHeader();
+    const entries = Object.entries(contestantData);
+
+    entries.forEach(([id, contestant], index) => {
+      ensureSpace(18);
+      pdf.setFillColor(240, 246, 242);
+      pdf.roundedRect(margin, y - 4, textWidth, 12, 2, 2, "F");
+      pdf.setFontSize(12);
+      pdf.setFont(undefined, "bold");
+      pdf.text(`${index + 1}. ${contestant.full_name || "Unnamed contestant"}`, margin + 3, y + 3);
+      pdf.setFontSize(9);
+      pdf.setFont(undefined, "normal");
+      pdf.text(`ID: ${id}`, pageWidth - margin - 3, y + 3, { align: "right" });
+      y += 14;
+
+      addField("Stage name", contestant.stage_name);
+      addField("Age", contestant.age);
+      addField("Gender", contestant.gender);
+      addField("WhatsApp", contestant.whatsapp);
+      addField("Talent categories", (contestant.talents || []).join(" | "));
+      addField("Other talent", contestant.other_talent);
+      addField("Bio", contestant.bio);
+      addField("Application reference", contestant.applicant_reference);
+      addField("Status", contestant.status || "pending");
+      addField("Votes", contestant.votes || 0);
+      addField("Voting enabled", contestant.voting_enabled === false ? "No" : "Yes");
+      addField("Submitted", formatDate(contestant.created_at));
+
+      ["instagram", "tiktok", "youtube"].forEach(platform => {
+        const task = contestant.social_tasks?.[platform] || {};
+        addField(`${platform} username`, task.username);
+        addField(`${platform} proof link`, task.proof);
+      });
+
+      ensureSpace(6);
+      pdf.setDrawColor(190, 190, 190);
+      pdf.line(margin, y, pageWidth - margin, y);
+      y += 7;
+    });
+
+    pdf.setFontSize(8);
+    pdf.setTextColor(100, 100, 100);
+    pdf.text(`Page ${pageNumber}`, pageWidth - margin, pageHeight - 8, { align: "right" });
+    pdf.save(`kth-season-7-full-contestants-${new Date().toISOString().split("T")[0]}.pdf`);
+    setMessage("✅ Full contestant PDF generated and downloaded successfully!");
+  } catch (error) {
+    console.error("Full PDF generation error:", error);
+    setMessage(`PDF generation failed: ${error.message}`, true);
+  }
+};
+
 window.deleteContestant = async function deleteContestant(id) {
   const contestant = contestantData[id];
   const label = contestant?.stage_name || contestant?.full_name || id;
